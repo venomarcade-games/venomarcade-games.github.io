@@ -154,6 +154,8 @@ footer p { margin: .8rem 0 0; color: var(--soft); }
 .legal { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .92rem; }
 .legal p { margin: 0 0 .3rem; }
 
+/* no free margin beside the headline here */
+@media (max-width: 1279.98px) { .floater-4 { display: none; } }
 @media (max-width: 991.98px) {
   .hero { --brick: 36px; }
   .stage { max-width: 420px; }
