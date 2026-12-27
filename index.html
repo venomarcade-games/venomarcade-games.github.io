@@ -30,6 +30,7 @@
   h2 { font-size: 1.4rem; margin: 40px 0 16px; }
 
   .game { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .game + .game { margin-top: 20px; }
   .game img.banner { display: block; width: 100%; height: auto; }
   .game .body { display: flex; gap: 16px; align-items: flex-start; padding: 20px; }
   .game .icon { width: 72px; height: 72px; border-radius: 16px; flex: none; }
@@ -38,6 +39,9 @@
   .play { display: inline-block; font-weight: 700; padding: 10px 20px; border-radius: 999px;
           background: var(--venom); color: #14131a; text-decoration: none; }
   .play:hover, .play:focus-visible { filter: brightness(1.1); }
+
+  .soon { display: inline-block; font-size: .85rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+          background: rgba(255,122,168,.14); color: var(--pink); }
 
   .contact { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
   .contact p { margin: 0 0 8px; color: var(--muted); }
@@ -70,6 +74,21 @@
         <p>A cozy tile-matching puzzle set in a little bakery. Tap matching treats, clear the stacked board,
         and don't let the tray fill up. Handy boosters help with the tricky levels, and new ones never run out.</p>
         <a class="play" href="https://play.google.com/store/apps/details?id=com.venomarcade.sweettiles.game">Get it on Google Play</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="game">
+    <img class="banner" src="images/capy-smash-banner.jpg" alt="Capy Smash: a capybara pilot, a chick and colorful blocks around the game logo" width="1024" height="500">
+    <div class="body">
+      <img class="icon" src="images/capy-smash-icon.png" alt="Capy Smash icon" width="72" height="72">
+      <div>
+        <h3>Capy Smash</h3>
+        <p>A cheerful slingshot game up in the clouds. Pull back, aim, and knock the grumpy red blocks off their
+        floating islands, but keep the baby capybara safe. Every tower wobbles, tips and falls in its own way.</p>
+        <!-- When the game is live, replace the badge with:
+             <a class="play" href="https://play.google.com/store/apps/details?id=com.VenomArcade.CapySmash">Get it on Google Play</a> -->
+        <span class="soon">Coming soon to Google Play</span>
       </div>
     </div>
   </article>
