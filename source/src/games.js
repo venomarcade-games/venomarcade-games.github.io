@@ -18,6 +18,22 @@ export const games = [
     friend: { src: 'images/sweet-mascot.webp', size: [480, 610] },
   },
   {
+    id: 'word',
+    name: 'Word Layer Puzzle',
+    logo: 'images/word-logo.webp',
+    logoSize: [900, 453],
+    icon: 'images/word-layer-icon.png',
+    text: 'A relaxing word search with a twist: the letter tiles are stacked in layers. Swipe to spell a word, lift its tiles away, and uncover the picture hiding underneath.',
+    points: [
+      '50 levels, each with its own hidden picture',
+      'Five themes: Fruit, Ocean, Weather, Space and Music',
+      'No timer, so you play at your own pace',
+    ],
+    store: null, // when it is live: https://play.google.com/store/apps/details?id=com.Venomarcade.WordLayerPuzzle
+    screens: ['images/word-screen-1.webp', 'images/word-screen-2.webp', 'images/word-screen-3.webp'],
+    friend: { src: 'images/word-penguin.webp', size: [460, 491] },
+  },
+  {
     id: 'capy',
     name: 'Capy Smash',
     logo: 'images/capy-logo.webp',

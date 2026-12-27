@@ -117,7 +117,19 @@ a { color: inherit; }
 .rain img { position: absolute; top: -90px; opacity: .3; animation: fall linear infinite; }
 @keyframes fall { to { transform: translateY(1250px) rotate(420deg); } }
 
-.game-capy { --dot: var(--yellow); background: repeating-conic-gradient(from 4deg at 26% 40%, #321a78 0 9deg, #3d2290 9deg 18deg); padding-bottom: 0; }
+.game-word { --dot: #8fd12f; background: radial-gradient(75% 60% at 28% 40%, #1a86bd 0, #0a3f6e 100%); padding-bottom: 6rem; }
+.game-word .friend { right: -5%; width: 32%; bottom: -5%; }
+.game-word .rain img { animation-name: rise; }
+@keyframes rise { from { transform: translateY(1450px) rotate(-10deg); } 50% { transform: translateY(700px) rotate(10deg); } to { transform: rotate(-10deg); } }
+.wordboard { position: relative; margin-top: 6rem; }
+.wordboard-frame { position: relative; width: clamp(270px, 32vw, 400px); aspect-ratio: 1; margin: 0 auto; }
+.wordboard-frame > img { display: block; width: 100%; outline: 10px solid #e0a43c; box-shadow: 0 0 0 14px #6b3512, 0 26px 40px 8px #0006; }
+.wordboard u { position: absolute; width: 25.2%; aspect-ratio: 1; background: #0e5463; box-shadow: inset 0 0 0 1px #0a4250; }
+.tile { position: absolute; width: 25%; aspect-ratio: 1; display: grid; place-items: center; background: url(/images/word-tile.webp) center / 94% 100% no-repeat; }
+.tile i { position: absolute; inset: 0; background: url(/images/word-tile-on.webp) center / 94% 100% no-repeat; }
+.tile b { position: relative; margin-top: -10%; font: 800 clamp(1.8rem, 3.6vw, 2.8rem)/1 var(--bs-body-font-family); color: #4a210c; }
+
+.game-capy { --dot: var(--yellow); background: repeating-conic-gradient(from 4deg at 74% 40%, #321a78 0 9deg, #3d2290 9deg 18deg); padding-bottom: 0; }
 .game-capy .friend { right: -6%; width: 33%; }
 .knockdown { position: relative; height: clamp(250px, 30vw, 360px); margin-top: 3rem; }
 .tower { position: absolute; left: 50%; bottom: 0; width: clamp(190px, 24vw, 290px); aspect-ratio: 1; translate: -50%; }
@@ -169,7 +181,9 @@ footer p { margin: .8rem 0 0; color: var(--soft); }
   .game-capy { padding-bottom: 0; }
   .friend { bottom: -3%; }
   .game-sweet .friend { left: -1%; }
-  .game-capy .friend { right: -1%; }
+  .game-capy .friend, .game-word .friend { right: -1%; }
+  .game-word { padding-bottom: 5rem; }
+  .wordboard { margin-top: 4.5rem; }
   .rain img:nth-child(even) { display: none; }
   .about, .contact { padding: 5rem 0; }
 }

@@ -5,6 +5,7 @@ import Contact from './Contact.jsx'
 import Knockdown from './Knockdown.jsx'
 import Mascot from './Mascot.jsx'
 import Skyline from './Skyline.jsx'
+import WordBoard from './WordBoard.jsx'
 import { games } from './games.js'
 import { EMAIL } from './mailto.js'
 import { usePointer } from './pointer.js'
@@ -116,7 +117,7 @@ function Hero() {
   )
 }
 
-const BAND = [['Tap', 'treat-cupcake'], ['Match', 'treat-macaron'], ['Aim', 'capy-chick'], ['Smash', 'capy-red']]
+const BAND = [['Tap', 'treat-cupcake'], ['Match', 'treat-macaron'], ['Swipe', 'word-octopus'], ['Aim', 'capy-chick'], ['Smash', 'capy-red']]
 
 function Band() {
   return (
@@ -130,11 +131,15 @@ function Band() {
   )
 }
 
-// [picture, left %, seconds, delay, width]
-const RAIN = [
-  ['cupcake', 4, 13, -2, 62], ['donut', 15, 17, -9, 48], ['macaron', 27, 15, -5, 54], ['lollipop', 39, 19, -14, 50],
-  ['croissant', 50, 14, -11, 60], ['cookie', 62, 18, -3, 46], ['icecream', 74, 16, -8, 52], ['donut', 86, 13, -6, 62], ['cupcake', 95, 18, -15, 46],
+// Things drifting behind a game: [left %, seconds, delay, width], and a picture for each.
+const DRIFT = [
+  [4, 13, -2, 62], [15, 17, -9, 48], [27, 15, -5, 54], [39, 19, -14, 50], [50, 14, -11, 60],
+  [62, 18, -3, 46], [74, 16, -8, 52], [86, 13, -6, 62], [95, 18, -15, 46],
 ]
+const DRIFTING = {
+  sweet: ['treat-cupcake', 'treat-donut', 'treat-macaron', 'treat-lollipop', 'treat-croissant', 'treat-cookie', 'treat-icecream', 'treat-donut', 'treat-cupcake'],
+  word: ['word-balloon', 'word-tile', 'word-rocket', 'word-tile', 'word-balloon', 'word-tile', 'word-balloon', 'word-tile', 'word-rocket'],
+}
 
 function Game({ game, flip }) {
   const phones = useRef(null)
@@ -155,10 +160,10 @@ function Game({ game, flip }) {
 
   return (
     <article id={game.id} className={`game game-${game.id}`}>
-      {game.id === 'sweet' && (
+      {DRIFTING[game.id] && (
         <div className="rain" aria-hidden="true">
-          {RAIN.map(([pic, left, time, delay, width], i) => (
-            <img key={i} src={`images/treat-${pic}.webp`} alt="" loading="lazy" style={{ left: `${left}%`, width, animationDuration: `${time}s`, animationDelay: `${delay}s` }} />
+          {DRIFT.map(([left, time, delay, width], i) => (
+            <img key={i} src={`images/${DRIFTING[game.id][i]}.webp`} alt="" loading="lazy" style={{ left: `${left}%`, width, animationDuration: `${time}s`, animationDelay: `${delay}s` }} />
           ))}
         </div>
       )}
@@ -213,13 +218,14 @@ function Game({ game, flip }) {
           </Col>
         </Row>
       </Container>
+      {game.id === 'word' && <WordBoard />}
       {game.id === 'capy' && <Knockdown />}
     </article>
   )
 }
 
 const promises = [
-  ['One finger is enough', 'Tap a treat, or pull back and let go. You learn the rest while you play.'],
+  ['One finger is enough', 'Tap a treat, swipe a word, or pull back and let go. You learn the rest while you play.'],
   ['Short levels', 'They fit a bus ride or a coffee break, and you can stop whenever you like.'],
   ['No account needed', 'Our games are free to download and supported by ads. Your progress is saved on your phone.'],
 ]
@@ -303,7 +309,7 @@ export default function App() {
         <section id="games" className="games">
           <Container>
             <motion.h2 {...rise()}>Our games</motion.h2>
-            <p className="lead">One to play now, one on the way.</p>
+            <p className="lead">One to play now, two on the way.</p>
           </Container>
           {games.map((g, i) => <Game key={g.id} game={g} flip={i % 2 === 1} />)}
         </section>
