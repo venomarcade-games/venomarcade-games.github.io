@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VenomArcade Games</title>
 <meta name="description" content="VenomArcade Games is a small independent studio making casual mobile games.">
-<link rel="icon" href="images/sweet-tiles-icon.png">
+<link rel="icon" href="images/venomarcade-icon.png">
 <style>
   :root {
     --bg: #14131a; --panel: #1d1c25; --line: #2c2a36;
@@ -18,8 +18,9 @@
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
 
   header { padding: 22px 0; }
-  .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: .3px; color: var(--text); text-decoration: none; }
-  .brand span { color: var(--venom); }
+  .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.15rem; letter-spacing: .3px; color: var(--text); text-decoration: none; }
+  .brand img { width: 48px; height: 48px; border-radius: 12px; }
+  .brand b { font-weight: inherit; color: var(--venom); }
 
   .hero { padding: 48px 0 40px; }
   .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.1; margin: 0 0 14px; }
@@ -34,8 +35,9 @@
   .game .icon { width: 72px; height: 72px; border-radius: 16px; flex: none; }
   .game h3 { margin: 0 0 4px; font-size: 1.3rem; }
   .game p { margin: 0 0 12px; color: var(--muted); }
-  .badge { display: inline-block; font-size: .85rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
-           background: rgba(255,122,168,.14); color: var(--pink); }
+  .play { display: inline-block; font-weight: 700; padding: 10px 20px; border-radius: 999px;
+          background: var(--venom); color: #14131a; text-decoration: none; }
+  .play:hover, .play:focus-visible { filter: brightness(1.1); }
 
   .contact { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
   .contact p { margin: 0 0 8px; color: var(--muted); }
@@ -50,7 +52,7 @@
 </head>
 <body>
 <div class="wrap">
-  <header><a class="brand" href="./">Venom<span>Arcade</span> Games</a></header>
+  <header><a class="brand" href="./"><img src="images/venomarcade-icon.png" alt="" width="48" height="48"><span>Venom<b>Arcade</b> Games</span></a></header>
 
   <section class="hero">
     <h1>Small games,<br><em>made with care.</em></h1>
@@ -67,9 +69,7 @@
         <h3>Sweet Tiles</h3>
         <p>A cozy tile-matching puzzle set in a little bakery. Tap matching treats, clear the stacked board,
         and don't let the tray fill up. Handy boosters help with the tricky levels, and new ones never run out.</p>
-        <!-- When the game is live, replace the badge with:
-             <a href="https://play.google.com/store/apps/details?id=com.venomarcade.sweettiles.game">Get it on Google Play</a> -->
-        <span class="badge">Coming soon to Google Play</span>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.venomarcade.sweettiles.game">Get it on Google Play</a>
       </div>
     </div>
   </article>
