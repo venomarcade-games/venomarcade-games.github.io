@@ -2,19 +2,26 @@
 
 Website for VenomArcade Games, published with GitHub Pages at https://venomarcade-games.github.io
 
-| File | What |
+The home page is made with React, Bootstrap and Motion. Its code is in `source/`; the build is copied
+to the root of this repo, and that is what GitHub Pages shows.
+
+| Path | What |
 |---|---|
-| `index.html` | Studio home page with the games list |
-| `privacy-policy.html` | Privacy policy for all our games (link it in Play Console) |
-| `images/` | Game icons and banners |
-| `app-ads.txt` | Add when AdMob is set up (see below) |
+| `source/src/` | Code of the home page. The games are listed in `games.js` |
+| `source/public/images/` | Its pictures |
+| `index.html`, `assets/`, `images/` | The built page. Do not edit `index.html` by hand, the next build replaces it |
+| `privacy-policy.html` | Privacy policy for all our games (linked in Play Console and in the games), edited by hand |
+| `app-ads.txt` | AdMob's file. It must stay in the root |
 
-## Adding AdMob's app-ads.txt
-1. In AdMob, open **Apps > View all apps > app-ads.txt** and copy the line it gives you
-   (it looks like `google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0`).
-2. Create `app-ads.txt` in the root of this repo with that line and push.
-3. Make sure the **Website** field in the Play Console store listing is `https://venomarcade-games.github.io`.
-   AdMob can take up to 24 hours to check it.
+## Change the home page
+Needs [Node.js](https://nodejs.org). In `source/`:
 
-## Adding a new game
-Copy the `<article class="game">` block in `index.html`, change the text and images, and push.
+```
+npm install
+npm run dev      # live preview while editing
+npm run build    # builds and copies to the root; then commit and push
+```
+
+## Add a new game
+Add an entry to `source/src/games.js`, put its pictures in `source/public/images/`, give it colours in
+`source/src/styles.css` (`.game-<id>`), then build.
