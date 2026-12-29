@@ -1,4 +1,4 @@
-export const EMAIL = 'venomarcade0@gmail.com'
+export const EMAIL = 'venomacade.support@gmail.com'
 
 export const mailText = ({ name, message }) => `${message.trim()}\n\n${name.trim()}`
 
