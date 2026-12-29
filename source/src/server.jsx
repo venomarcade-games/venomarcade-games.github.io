@@ -1,4 +1,5 @@
 import { renderToString } from 'react-dom/server'
 import App from './App.jsx'
 
-export const render = () => renderToString(<App />)
+export { games } from './games.js'
+export const render = (page) => renderToString(<App page={page} />)

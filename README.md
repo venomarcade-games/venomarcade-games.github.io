@@ -7,9 +7,9 @@ to the root of this repo, and that is what GitHub Pages shows.
 
 | Path | What |
 |---|---|
-| `source/src/` | Code of the home page. The games are listed in `games.js` |
+| `source/src/` | Code of the home page and the game pages. The games are listed in `games.js` |
 | `source/public/images/` | Its pictures |
-| `index.html`, `assets/`, `images/` | The built page. Do not edit `index.html` by hand, the next build replaces it |
+| `index.html`, `sweet-tiles.html`, `word-layer-puzzle.html`, `capy-smash.html`, `assets/`, `images/` | The built pages. Do not edit them by hand, the next build replaces them |
 | `privacy-policy.html` | Privacy policy for all our games (linked in Play Console and in the games), edited by hand |
 | `app-ads.txt` | AdMob's file. It must stay in the root |
 
@@ -23,5 +23,5 @@ npm run build    # builds and copies to the root; then commit and push
 ```
 
 ## Add a new game
-Add an entry to `source/src/games.js`, put its pictures in `source/public/images/`, give it colours in
-`source/src/styles.css` (`.game-<id>`), then build.
+Add an entry to `source/src/games.js`, put its pictures in `source/public/images/`, then build. It gets a card on
+the home page and a page of its own.

@@ -41,8 +41,8 @@ export default function Contact() {
       <Container>
         <Row className="gy-5">
           <Col lg={5}>
-            <h2>Say hello</h2>
-            <p className="lead">Found a bug, have an idea, or just want to tell us which level got you stuck? We read every message.</p>
+            <h2>Contact us</h2>
+            <p className="lead">Found a bug, have an idea, or want to work with us? We read every message.</p>
             <p className="mail">
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               <CopyButton text={EMAIL}>Copy</CopyButton>
